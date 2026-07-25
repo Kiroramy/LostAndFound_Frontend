@@ -8,6 +8,8 @@ import Myitems from "./pages/Myitems";
 import NotFound from "./pages/NotFound";
 import ItemForm from "./pages/Itemform";
 import Navbar from "./components/Navbar";
+import "./App.css";
+import LogoutPage from "./pages/LogoutPage";
 
 
 function App() {
@@ -23,6 +25,7 @@ function App() {
         <Route path="/my-items" element={<Myitems />} />
         <Route path="/items/new" element={<ItemForm />} />
         <Route path="/items/:id/edit" element={<ItemForm />} />
+        <Route path="/logout" element={<LogoutPage />} />
         {/* Catch-all route for 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>

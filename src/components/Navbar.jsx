@@ -13,14 +13,25 @@ import {
 } from "@chakra-ui/react";
 import { FiMenu } from "react-icons/fi";
 import { Link as RouterLink } from "react-router-dom";
+import Cookies from "js-cookie";
+import { useContext } from "react";
+import AuthContext from "../context/AuthContext";
 
-const navLinks = [
-  { label: "الرئيسية", to: "/" },
-  { label: "تسجيل دخول", to: "/login" },
-  { label: "حساب", to: "/account" },
-];
+
 
 const Navbar = () => {
+  const {user} = useContext(AuthContext);
+const navLinks = [
+  { label: "الرئيسية", to: "/" },
+
+  ...(user
+    ? [{ label: "تسجيل خروج", to: "/logout" }]
+    : [{ label: "تسجيل دخول", to: "/login" }]),
+
+  ...(user
+    ? [{ label: "حساب", to: "/account" }]
+    : []),
+];
   const { open, onOpen, onClose } = useDisclosure();
 
   return (
