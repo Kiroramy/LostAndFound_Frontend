@@ -92,7 +92,7 @@ const LoginForm = () => {
             تسجيل الدخول
           </Heading>
           <Text color="gray.400" fontSize={{ base: "sm", sm: "md" }}>
-            أهلاً بعودتك إلى عالم Burger Taste 🍔
+            LOST AND FOUND
           </Text>
         </Box>
 

@@ -19,13 +19,13 @@ import {
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import AuthContext from "../context/AuthContext";
+import logo from "../assets/react.svg";
 
 const SignupForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
-  const [city, setCity] = useState("");
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -43,8 +43,7 @@ const SignupForm = () => {
       email,
       password,
       phone,
-      address,
-      city,
+
     })
       .then(() => {
         setAlert({ type: "success", message: "تم تسجيل الدخول بنجاح ✅" });
@@ -86,8 +85,8 @@ const SignupForm = () => {
         {/* ==== الشعار ==== */}
         <Center mb={6}>
           <Image
-            src="/burger_taste_logo.png"
-            alt="Burger Taste Logo"
+            src={logo}
+            alt="LOST AND FOUND Logo"
             style={{ borderRadius: "15px", width: "50%", height: "50%" }}
           />
         </Center>
@@ -104,7 +103,7 @@ const SignupForm = () => {
             إنشاء حساب جديد
           </Heading>
           <Text color="gray.400" fontSize={{ base: "sm", sm: "md" }}>
-            انضم إلى Burger Taste وتمتع بتجربة فريدة 🍔
+            LOST AND FOUND
           </Text>
         </Box>
         {/* ==== التنبيه ==== */}
@@ -210,37 +209,9 @@ const SignupForm = () => {
                 />
               </Field.Root>
 
-              {/* المدينة */}
-              <Field.Root mt={4}>
-                <Field.Label color="yellow.300">المدينة</Field.Label>
-                <Input
-                  name="city"
-                  placeholder="القاهرة - الجيزة - الإسكندرية ..."
-                  required
-                  variant="filled"
-                  bg="gray.800"
-                  color="white"
-                  _focus={{ borderColor: "yellow.400", bg: "gray.700" }}
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                />
-              </Field.Root>
+             
 
-              {/* العنوان */}
-              <Field.Root mt={4}>
-                <Field.Label color="yellow.300">العنوان</Field.Label>
-                <Input
-                  name="address"
-                  placeholder="أدخل العنوان بالتفصيل"
-                  required
-                  variant="filled"
-                  bg="gray.800"
-                  color="white"
-                  _focus={{ borderColor: "yellow.400", bg: "gray.700" }}
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                />
-              </Field.Root>
+              
             </Fieldset.Content>
           </Fieldset.Root>
 
